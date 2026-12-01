@@ -5,8 +5,7 @@ CONFIG_TARGET_ROOTFS_INITRAMFS=y
 # 中文界面
 CONFIG_LUCI_LANG_zh_Hans=y
 
-# OpenClash
-CONFIG_PACKAGE_luci-app-openclash=y
+# OpenClash 已移除：避免与 DAED 透明代理/防火墙规则冲突
 
 # 网络唤醒（WOL Ultra）
 CONFIG_PACKAGE_luci-app-wolultra=y
