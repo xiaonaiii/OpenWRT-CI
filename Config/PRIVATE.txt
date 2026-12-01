@@ -7,6 +7,11 @@ CONFIG_LUCI_LANG_zh_Hans=y
 
 # OpenClash 已移除：避免与 DAED 透明代理/防火墙规则冲突
 
+# Homeproxy / sing-box 已移除：同为透明代理，避免与 DAED 抢防火墙规则和 DNS
+CONFIG_PACKAGE_luci-app-homeproxy=n
+CONFIG_PACKAGE_homeproxy=n
+CONFIG_PACKAGE_sing-box=n
+
 # 网络唤醒（WOL Ultra）
 CONFIG_PACKAGE_luci-app-wolultra=y
 
