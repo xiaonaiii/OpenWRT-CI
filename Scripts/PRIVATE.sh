@@ -12,7 +12,12 @@ else
   echo "UPDATE_PACKAGE not found; skip daed injection" >&2
 fi
 
-# 2. 修复 daed 构建（参考 daewrt-ci）
+# 2. 把 v2ray 规则库映射到 DAED 默认搜索路径，避免 /overlay 空间不足
+mkdir -p ./files/usr/share/daed
+ln -sfn /usr/share/v2ray/geoip.dat ./files/usr/share/daed/geoip.dat
+ln -sfn /usr/share/v2ray/geosite.dat ./files/usr/share/daed/geosite.dat
+
+# 3. 修复 daed 构建（参考 daewrt-ci）
 if [ -f ./package/daed/Makefile ]; then
   sed -i 's/pnpm install ; \\/pnpm install --no-frozen-lockfile ; \\/g' ./package/daed/Makefile
 fi
@@ -20,7 +25,7 @@ if [ -f ./package/luci-app-daed/root/etc/init.d/luci_daed ]; then
   sed -i 's|/run/i\\  procd_set_param|/procd_set_param command/i \\\tprocd_set_param|g' ./package/luci-app-daed/root/etc/init.d/luci_daed
 fi
 
-# 3. 给 ipq807x 内核追加 eBPF 选项（参考 daewrt-ci）
+# 4. 给 ipq807x 内核追加 eBPF 选项（参考 daewrt-ci）
 WRT_CFG="${WRT_CONFIG:-REDMI-AX6-STOCK}"
 CFG_FILE="$CI_WORKSPACE/Config/$WRT_CFG.txt"
 if [ -f "$CFG_FILE" ] && grep -q '^CONFIG_TARGET_qualcommax_ipq807x=y' "$CFG_FILE"; then
