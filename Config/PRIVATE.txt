@@ -19,9 +19,9 @@ CONFIG_PACKAGE_luci-app-wolultra=y
 CONFIG_PACKAGE_smartdns=y
 CONFIG_PACKAGE_luci-app-smartdns=y
 
-# TTYD 网页终端
-CONFIG_PACKAGE_ttyd=y
-CONFIG_PACKAGE_luci-app-ttyd=y
+# TTYD 网页终端（已停用，精简掉）
+CONFIG_PACKAGE_ttyd=n
+CONFIG_PACKAGE_luci-app-ttyd=n
 
 # DAED（大鹅）内核级透明代理
 CONFIG_PACKAGE_daed=y
@@ -46,3 +46,57 @@ CONFIG_PACKAGE_kmod-xdp-sockets-diag=y
 CONFIG_PACKAGE_kmod-sched-core=y
 CONFIG_PACKAGE_kmod-sched-bpf=y
 CONFIG_PACKAGE_kmod-veth=y
+
+# ===== zram 内存压缩交换（缓解大鹅内存压力） =====
+CONFIG_KERNEL_SWAP=y
+CONFIG_PACKAGE_kmod-zram=y
+CONFIG_PACKAGE_zram-swap=y
+
+# ===== 精简：关闭与用途无关的插件（保留 wolultra / autoreboot） =====
+# 存储与外设
+CONFIG_PACKAGE_luci-app-mini-diskmanager=n
+CONFIG_PACKAGE_luci-app-partexp=n
+CONFIG_PACKAGE_kmod-ata-ahci=n
+CONFIG_PACKAGE_kmod-ata-core=n
+CONFIG_PACKAGE_kmod-nvme=n
+CONFIG_PACKAGE_libnvme=n
+CONFIG_PACKAGE_nvme-cli=n
+CONFIG_PACKAGE_kmod-fs-btrfs=n
+CONFIG_PACKAGE_kmod-fs-ksmbd=n
+CONFIG_PACKAGE_kmod-fuse=n
+CONFIG_PACKAGE_kmod-usb3=n
+CONFIG_PACKAGE_kmod-usb-core=n
+CONFIG_PACKAGE_kmod-usb-dwc3=n
+CONFIG_PACKAGE_kmod-usb-ehci=n
+CONFIG_PACKAGE_kmod-usb-ohci=n
+CONFIG_PACKAGE_kmod-usb-uhci=n
+CONFIG_PACKAGE_kmod-usb-storage=n
+CONFIG_PACKAGE_kmod-usb-storage-extras=n
+CONFIG_PACKAGE_kmod-usb-storage-uas=n
+CONFIG_PACKAGE_kmod-usb-net=n
+CONFIG_PACKAGE_kmod-usb-audio=n
+CONFIG_PACKAGE_kmod-sound-core=n
+CONFIG_PACKAGE_automount=n
+CONFIG_PACKAGE_blkid=n
+CONFIG_PACKAGE_cfdisk=n
+CONFIG_PACKAGE_cgdisk=n
+CONFIG_PACKAGE_fdisk=n
+CONFIG_PACKAGE_gdisk=n
+CONFIG_PACKAGE_sfdisk=n
+CONFIG_PACKAGE_sgdisk=n
+CONFIG_PACKAGE_exfat-fsck=n
+CONFIG_PACKAGE_exfat-mkfs=n
+CONFIG_PACKAGE_lsblk=n
+CONFIG_PACKAGE_mmc-utils=n
+CONFIG_PACKAGE_smartmontools=n
+CONFIG_PACKAGE_smartmontools-drivedb=n
+CONFIG_PACKAGE_libimobiledevice=n
+CONFIG_PACKAGE_usbmuxd=n
+CONFIG_PACKAGE_usb-modeswitch=n
+CONFIG_PACKAGE_usbutils=n
+# 已停用服务
+CONFIG_PACKAGE_luci-app-samba4=n
+CONFIG_PACKAGE_luci-app-gecoosac=n
+# 多余网络插件（保留 inet-diag 之类的排障工具不动）
+CONFIG_PACKAGE_luci-app-natmapt=n
+CONFIG_PACKAGE_stuntman-client=n

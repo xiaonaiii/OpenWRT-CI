@@ -60,3 +60,25 @@ EOF
     break
   done
 fi
+
+# 5. 为 zram 追加内核交换支持
+for KCFG in ./target/linux/qualcommax/ipq807x/config-default ./target/linux/qualcommax/config-default; do
+  [ -f "$KCFG" ] || continue
+  if ! grep -q 'REDMI-AX6-ZRAM-BEGIN' "$KCFG"; then
+    cat >> "$KCFG" <<'EOF'
+# REDMI-AX6-ZRAM-BEGIN
+CONFIG_SWAP=y
+CONFIG_ZRAM=m
+# REDMI-AX6-ZRAM-END
+EOF
+    echo "zram kernel config appended to $KCFG"
+  fi
+  break
+done
+
+# 6. 预置当前路由器配置，刷机后免设置
+if [ -d "$CI_WORKSPACE/preset/etc" ]; then
+  mkdir -p ./files
+  cp -a "$CI_WORKSPACE/preset/etc" ./files/
+  echo "Preset router config copied into ./files/"
+fi

@@ -1,0 +1,26 @@
+
+config system
+	option hostname 'Redmi-AX6'
+	option timezone 'CST-8'
+	option zonename 'Asia/Shanghai'
+	option ttylogin '0'
+	option log_size '128'
+	option urandom_seed '0'
+	option zram_size_mb '192'
+	option zram_comp_algo 'lzo-rle'
+
+config timeserver 'ntp'
+	option enabled '1'
+	option enable_server '0'
+	list server 'ntp.tencent.com'
+	list server 'ntp.aliyun.com'
+	list server 'ntp.ntsc.ac.cn'
+	list server 'cn.ntp.org.cn'
+
+config led 'led_wan'
+	option name 'WAN'
+	option sysfs 'blue:network'
+	option trigger 'netdev'
+	option mode 'link tx rx'
+	option dev 'wan'
+

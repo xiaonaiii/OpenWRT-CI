@@ -1,0 +1,32 @@
+
+config core 'main'
+	option lang 'auto'
+	option mediaurlbase '/luci-static/vantage'
+	option resourcebase '/luci-static/resources'
+	option ubuspath '/ubus/'
+	option pollinterval '5'
+
+config internal 'languages'
+	option zh_cn '简体中文 (Simplified Chinese)'
+
+config internal 'sauth'
+	option sessionpath '/tmp/luci-sessions'
+	option sessiontime '3600'
+
+config internal 'ccache'
+	option enable '1'
+
+config internal 'themes'
+	option Vantage '/luci-static/vantage'
+
+config internal 'apply'
+	option rollback '90'
+	option holdoff '4'
+	option timeout '5'
+	option display '1.5'
+
+config internal 'diag'
+	option dns 'immortalwrt.org'
+	option ping 'immortalwrt.org'
+	option route 'immortalwrt.org'
+
